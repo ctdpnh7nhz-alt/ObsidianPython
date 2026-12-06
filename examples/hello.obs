@@ -1,0 +1,9 @@
+# Natural Mode has a fixed grammar. It never guesses what you mean.
+function greet(name):
+return "Hello, " + name
+end
+
+let name = "world"
+repeat 2:
+show greet(name)
+end
