@@ -12,7 +12,7 @@ source = root / "runtime" / "cpython-v3.14.10.tar.gz"
 expected = "89fe0642e0de6ddb8b51bd9bfd84f38a799609110328e71868629049cf4c85ff"
 assert source.is_file(), "Missing pinned upstream CPython source archive"
 assert hashlib.sha256(source.read_bytes()).hexdigest() == expected, "CPython archive checksum changed"
-ignored = {".git", ".build", "dist", "__pycache__", ".venv"}
+ignored = {".git", ".build", "dist", "build", "__pycache__", ".venv", ".obsidian-venv"}
 with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
     for path in sorted(root.rglob("*")):
         if not path.is_file() or any(part in ignored or part.endswith(".egg-info") for part in path.relative_to(root).parts):
