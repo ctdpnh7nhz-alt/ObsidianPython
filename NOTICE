@@ -1,0 +1,18 @@
+ObsidianPython is an independent project, not a Python Software Foundation product.
+
+The runtime comes from CPython 3.14.10, copyright © 2001 Python Software
+Foundation; All Rights Reserved. Its license and upstream notices are preserved
+in packaging/PSF-LICENSE and in the installed runtime's LICENSE.python.
+
+Upstream source: https://github.com/python/cpython tag v3.14.10,
+commit b703b2c5e704341d61e367b9b940b77ed11dded0.
+
+Changes to CPython itself: none. This distribution adds the original
+ObsidianPython CLI and ObsidianExplain modules, and makes Lite packaging omit
+pip, ensurepip, venv, IDLE, tkinter, turtle graphics and upstream test modules.
+Lite also omits development headers and static libraries and strips binary
+debugging symbols. Security-critical runtime modules are retained.
+Standard also builds without upstream test modules.
+
+MicroPython, PyPy and friendly-traceback were read for research only; their
+source code is not included in this repository's original tools.

@@ -1,0 +1,30 @@
+name: Linux prototype
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y build-essential pkg-config libssl-dev libsqlite3-dev libffi-dev libbz2-dev liblzma-dev libreadline-dev libgdbm-dev libncurses-dev tk-dev uuid-dev zlib1g-dev
+      - name: Host-side tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Build editions
+        run: BUILD_JOBS=2 bash scripts/build_linux.sh
+      - name: Test built Standard
+        run: dist/ObsidianPython-Standard/bin/python3 -m unittest discover -s tests -v
+      - name: Test built Lite core
+        run: dist/ObsidianPython-Lite/bin/python3 -m unittest discover -s tests -v
+      - name: Check package workflows
+        run: |
+          dist/ObsidianPython-Standard/bin/python3 -m pip --version
+          dist/ObsidianPython-Standard/bin/python3 -m venv .build/venv-smoke
+          .build/venv-smoke/bin/python -c "import sys; assert sys.prefix != sys.base_prefix"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: obsidianpython-linux-prototype
+          path: dist/*.tar.gz
