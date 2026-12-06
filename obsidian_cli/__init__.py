@@ -1,0 +1,1 @@
+"""ObsidianPython command line interface."""
