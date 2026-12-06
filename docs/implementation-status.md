@@ -9,7 +9,7 @@
 | AST analyzer | Experimental, tested on three rules | No project-wide type inference or mass refactoring |
 | OPM install/packages/environment | Implemented and tested for local wheels | Other install/update/replace/lock flows not implemented |
 | AI, graphics, games, studio, cloud, enterprise | Planned | No model, GUI or game engine is bundled or claimed |
-| Windows/macOS/ARM distributions | Not implemented | Portable CLI CI is prepared; runtime builds unverified |
+| Windows/macOS/ARM distributions | Not implemented | Portable CLI CI passed on Windows x86-64, macOS ARM64 and Linux ARM64 using host CPython; runtime builds unverified |
 | Public release security review | Blocked by external audit and wider testing | No production-ready claim |
 
 The V3 work grows one vertical slice at a time. README badges describe facts, not a fictional release status.

@@ -3,6 +3,8 @@
 ![Python 3.14](https://img.shields.io/badge/CPython-3.14.10-3776AB)
 ![Linux prototype](https://img.shields.io/badge/runtime-Linux%20x86--64%20prototype-555555)
 ![MIT and PSF](https://img.shields.io/badge/licenses-MIT%20%2B%20PSF-2B7A58)
+[![Linux build](https://github.com/ctdpnh7nhz-alt/ObsidianPython/actions/workflows/linux.yml/badge.svg)](https://github.com/ctdpnh7nhz-alt/ObsidianPython/actions/workflows/linux.yml)
+[![Portable CLI](https://github.com/ctdpnh7nhz-alt/ObsidianPython/actions/workflows/portable-tools.yml/badge.svg)](https://github.com/ctdpnh7nhz-alt/ObsidianPython/actions/workflows/portable-tools.yml)
 
 **Ordinary CPython with simpler tools for learning and building.** ObsidianPython is an independent project, not an official Python Software Foundation product. The core interpreter is unmodified CPython 3.14.10. This is an engineering prototype, not a production release.
 
