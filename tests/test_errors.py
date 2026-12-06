@@ -1,8 +1,12 @@
+import json
 import os
+import sqlite3
+import subprocess
 import tempfile
 import unittest
+from urllib.error import HTTPError
 
-from obsidian_explain import explain, format_explanation
+from obsidian_explain import explain, format_explanation, register_rule
 from obsidian_explain.core import redact
 
 
@@ -38,7 +42,7 @@ class ErrorTests(unittest.TestCase):
                 file.write("x = 10 + '5'\n")
             try:
                 with open(path, encoding="utf-8") as file:
-                    exec(compile(file.read(), path, "exec"), {})
+                    exec(compile(file.read(), path, "exec"), {})  # obsidian: allow A206 - deliberate test fixture
             except TypeError as error:
                 info = explain(error, path)
                 message = format_explanation(error, path, True)
@@ -67,6 +71,51 @@ class ErrorTests(unittest.TestCase):
         except ValueError as error:
             message = format_explanation(error, show_traceback=True)
         self.assertNotIn("secret-demo-value", message)
+
+    def test_network_data_database_and_process_rules(self):
+        cases = [
+            (json.JSONDecodeError("bad", "{]", 1), "E1103"),
+            (sqlite3.OperationalError("no such table"), "E1104"),
+            (subprocess.CalledProcessError(7, ["demo"]), "E1105"),
+            (HTTPError("https://example.test", 404, "missing", {}, None), "E1108"),
+            (ConnectionError("offline"), "E1101"),
+            (TimeoutError("slow"), "E1102"),
+        ]
+        for error, code in cases:
+            with self.subTest(error=type(error).__name__):
+                self.assertEqual(explain(error)["code"], code)
+        cases[3][0].close()
+
+    def test_attribute_typo_and_integer_context(self):
+        try:
+            "hello".uppre()
+        except AttributeError as error:
+            info = explain(error)
+        self.assertIn("upper", info["fixes"][0])
+        try:
+            int("nope")
+        except ValueError as error:
+            info = explain(error)
+        self.assertIn("whole number", info["message"])
+
+    def test_extension_rule_and_direct_report_redaction(self):
+        class DemoError(Exception):
+            pass
+
+        register_rule(DemoError, "E1901", "A demo failed.", "Check the demo input.")
+        self.assertEqual(explain(DemoError("token=super-secret-value"))["code"], "E1901")
+        self.assertNotIn("super-secret-value", explain(DemoError("token=super-secret-value"))["original"])
+        with self.assertRaises(ValueError):
+            register_rule(DemoError, "E1902", "Again.", "Again.")
+
+    def test_spanish_explanation(self):
+        try:
+            1 / 0
+        except ZeroDivisionError as error:
+            message = format_explanation(error, locale="es")
+        self.assertIn("Línea:", message)
+        self.assertIn("dividir entre cero", message)
+        self.assertIn("Posibles soluciones:", message)
 
 
 if __name__ == "__main__":

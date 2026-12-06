@@ -6,7 +6,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from obsidian_packages import environment, install, packages
+from obsidian_packages import environment, install, lock, packages, remove, repair, restore, sbom
 
 
 class PackageTests(unittest.TestCase):
@@ -40,6 +40,28 @@ class PackageTests(unittest.TestCase):
             binary = environment(folder)["python"]
             self.assertEqual(subprocess.check_output([binary, "-c", "import tiny_demo;print(tiny_demo.VALUE)"], text=True).strip(), "42")
             self.assertIn("tiny-demo", [item["name"].lower() for item in packages(folder)])
+            locked = lock(directory=folder)
+            self.assertGreaterEqual(locked["packages"], 1)
+            lock_text = Path(locked["file"]).read_text(encoding="utf-8").lower()
+            self.assertIn("tiny-demo==0.1", lock_text)
+            self.assertFalse(restore(directory=folder, dry_run=True)["executed"])
+            self.assertFalse(remove(["tiny-demo"], directory=folder, dry_run=True)["executed"])
+            inventory = sbom(directory=folder, output="sbom.json")
+            self.assertEqual(inventory["bomFormat"], "CycloneDX")
+            self.assertIn("tiny-demo", [item["name"].lower() for item in inventory["components"]])
+            self.assertTrue(Path(folder, "sbom.json").is_file())
+            with self.assertRaises(ValueError):
+                lock(directory=folder, output="../outside.lock")
+
+    def test_repair_preview_has_no_side_effects(self):
+        with tempfile.TemporaryDirectory() as folder:
+            broken = Path(folder, ".obsidian-venv")
+            broken.mkdir()
+            plan = repair(directory=folder)
+            self.assertFalse(plan["healthy"])
+            self.assertFalse(plan["changed"])
+            self.assertTrue(broken.is_dir())
+            self.assertFalse(Path(folder, ".obsidian-venv.backup").exists())
 
 
 if __name__ == "__main__":
