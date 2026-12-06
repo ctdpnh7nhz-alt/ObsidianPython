@@ -6,6 +6,8 @@ import os
 import re
 import traceback
 
+from .locales import LABELS, SPANISH_RULES
+
 
 _RULES = {
     SyntaxError: ("E1001", "Python could not read this line as valid code.", "Check punctuation, brackets and quotes near the marker."),
@@ -26,7 +28,48 @@ _RULES = {
     MemoryError: ("E1016", "Python could not allocate enough memory.", "Process data in smaller pieces or reduce memory use."),
     AssertionError: ("E1017", "An assertion was false.", "Check the condition and the values it received."),
     OverflowError: ("E1018", "This value is too large for the operation.", "Check the inputs and the supported numeric range."),
+    ConnectionError: ("E1101", "A network connection failed.", "Check the address, network access and whether the remote service is available."),
+    TimeoutError: ("E1102", "The operation took longer than its timeout.", "Check the connection or workload, then use a suitable timeout and retry policy."),
 }
+
+_NAMED_RULES = {
+    ("json.decoder", "JSONDecodeError"): ("E1103", "This text is not valid JSON.", "Check the reported line and column for missing commas, quotes or brackets."),
+    ("sqlite3", "Error"): ("E1104", "SQLite could not complete the database operation.", "Check the SQL, schema, parameters and database permissions."),
+    ("subprocess", "CalledProcessError"): ("E1105", "An external program finished with an error status.", "Check the command's exit code and captured error output."),
+    ("ssl", "SSLError"): ("E1106", "A secure TLS connection failed.", "Check the hostname, certificate chain, system clock and supported TLS settings."),
+    ("tomllib", "TOMLDecodeError"): ("E1107", "This configuration is not valid TOML.", "Check the reported location for invalid keys, values or table syntax."),
+    ("_tomllib", "TOMLDecodeError"): ("E1107", "This configuration is not valid TOML.", "Check the reported location for invalid keys, values or table syntax."),
+    ("urllib.error", "HTTPError"): ("E1108", "The web server returned an HTTP error.", "Check the status code, request path, authentication and server response."),
+    ("socket", "gaierror"): ("E1109", "The network name could not be resolved.", "Check the hostname, spelling and DNS connection."),
+    ("configparser", "Error"): ("E1110", "This configuration file could not be read correctly.", "Check its sections, keys and duplicate entries."),
+}
+
+
+def register_rule(exception_type, code, message, suggestion, *, replace=False):
+    """Register a deterministic rule for an exception class.
+
+    Plugins must call this explicitly. A rule only formats an existing exception;
+    it never executes repair code or receives extra permissions.
+    """
+    if not isinstance(exception_type, type) or not issubclass(exception_type, BaseException):
+        raise TypeError("exception_type must be an exception class")
+    if not re.fullmatch(r"E[0-9]{4}", code):
+        raise ValueError("code must look like E1234")
+    if exception_type in _RULES and not replace:
+        raise ValueError(f"a rule for {exception_type.__name__} already exists")
+    if not all(isinstance(item, str) and item.strip() for item in (message, suggestion)):
+        raise ValueError("message and suggestion must be non-empty text")
+    _RULES[exception_type] = (code, message, suggestion)
+
+
+def _rule_for(exc):
+    """Choose the closest registered superclass, independent of registration order."""
+    mro = type(exc).mro()
+    choices = [(mro.index(cls), value) for cls, value in _RULES.items() if cls in mro]
+    choices.extend((index, _NAMED_RULES[(cls.__module__, cls.__name__)])
+                   for index, cls in enumerate(mro)
+                   if (cls.__module__, cls.__name__) in _NAMED_RULES)
+    return min(choices, default=(0, None), key=lambda item: item[0])[1]
 
 
 def redact(text):
@@ -73,11 +116,15 @@ def _location(exc, preferred_file=None):
     return filename, lineno, source, col, end, frame
 
 
-def explain(exc, preferred_file=None):
+def explain(exc, preferred_file=None, locale="en"):
     """Return a stable dict containing advice and original exception information."""
-    rule = next((value for cls, value in _RULES.items() if isinstance(exc, cls)), None)
+    if locale not in LABELS:
+        raise ValueError(f"unsupported explanation language: {locale!r}")
+    rule = _rule_for(exc)
     code, message, suggestion = rule or ("E1999", "The program raised an exception.",
                                           "Read the original error below for details.")
+    if locale == "es" and code in SPANISH_RULES:
+        message, suggestion = SPANISH_RULES[code]
     filename, lineno, source, col, end, frame = _location(exc, preferred_file)
     if isinstance(exc, IndentationError):
         code, message, suggestion = _RULES[IndentationError]
@@ -86,34 +133,65 @@ def explain(exc, preferred_file=None):
     if isinstance(exc, TypeError):
         match = re.fullmatch(r"unsupported operand type\(s\) for \+: 'int' and 'str'", str(exc))
         if match:
-            message = "You tried to add a number to text."
-            fixes = ["Convert the text with int(text) if it holds a number.",
-                     "Convert the number with str(number) if you want text."]
+            message = ("Intentaste sumar un número y un texto." if locale == "es" else
+                       "You tried to add a number to text.")
+            fixes = (["Convierte el texto con int(texto) si contiene un número.",
+                      "Convierte el número con str(número) si quieres texto."] if locale == "es" else
+                     ["Convert the text with int(text) if it holds a number.",
+                      "Convert the number with str(number) if you want text."])
         elif re.fullmatch(r"unsupported operand type\(s\) for \+: 'str' and 'int'", str(exc)):
-            message = "You tried to add text to a number."
-            fixes = ["Convert the number with str(number) if you want text.",
-                     "Convert the text with int(text) if it holds a number."]
+            message = "Intentaste sumar un texto y un número." if locale == "es" else "You tried to add text to a number."
+            fixes = (["Convierte el número con str(número) si quieres texto.",
+                      "Convierte el texto con int(texto) si contiene un número."] if locale == "es" else
+                     ["Convert the number with str(number) if you want text.",
+                      "Convert the text with int(text) if it holds a number."])
     if isinstance(exc, NameError) and frame is not None:
         name = getattr(exc, "name", None)
         if name:
             names = sorted(set(frame.f_locals) | set(frame.f_globals) | set(frame.f_builtins))
             guesses = difflib.get_close_matches(name, names, n=1, cutoff=0.8)
             if guesses:
-                fixes.insert(0, f"Did you mean {guesses[0]!r}?")
-    return {"code": code, "file": filename, "line": lineno, "source": source.rstrip("\r\n"),
+                fixes.insert(0, (f"¿Querías decir {guesses[0]!r}?" if locale == "es" else
+                                 f"Did you mean {guesses[0]!r}?"))
+    if isinstance(exc, AttributeError):
+        name, obj = getattr(exc, "name", None), getattr(exc, "obj", None)
+        if name and obj is not None:
+            guesses = difflib.get_close_matches(name, dir(obj), n=1, cutoff=0.8)
+            if guesses:
+                fixes.insert(0, (f"¿Querías usar el atributo {guesses[0]!r}?" if locale == "es" else
+                                 f"Did you mean attribute {guesses[0]!r}?"))
+    if isinstance(exc, ValueError):
+        match = re.match(r"invalid literal for int\(\) with base ([0-9]+):", str(exc))
+        if match:
+            message = (f"Este texto no es un número entero válido en base {match[1]}." if locale == "es" else
+                       f"This text is not a valid base-{match[1]} whole number.")
+            fixes = (["Quita caracteres inesperados o valida el texto antes de llamar a int()."] if locale == "es" else
+                     ["Remove unexpected characters or validate the text before calling int()."])
+    if code == "E1103":
+        fixes.insert(0, (f"El análisis JSON paró en la línea {exc.lineno}, columna {exc.colno}." if locale == "es" else
+                         f"JSON parsing stopped at line {exc.lineno}, column {exc.colno}."))
+    if code == "E1105":
+        fixes.insert(0, (f"El programa externo devolvió el código {exc.returncode}." if locale == "es" else
+                         f"The external program returned exit code {exc.returncode}."))
+    if code == "E1108":
+        fixes.insert(0, (f"El servidor devolvió el estado HTTP {exc.code}." if locale == "es" else
+                         f"The server returned HTTP status {exc.code}."))
+    return {"code": code, "file": redact(str(filename)), "line": lineno,
+            "source": redact(source.rstrip("\r\n")),
             "column": col, "end_column": end, "message": message,
-            "fixes": fixes, "original": original}
+            "fixes": [redact(item) for item in fixes], "original": redact(original)}
 
 
-def format_explanation(exc, preferred_file=None, show_traceback=False, source_map=None):
+def format_explanation(exc, preferred_file=None, show_traceback=False, source_map=None, locale="en"):
     """Format the explanation; optionally include Python's unmodified traceback."""
-    info = explain(exc, preferred_file)
+    info = explain(exc, preferred_file, locale)
+    labels = LABELS[locale]
     if source_map is not None:
         original_line, original_source = source_map.origin(info["line"])
         if original_line is not None:
             info.update(line=original_line, source=original_source, column=None, end_column=None)
-    lines = [f"OBSIDIAN ERROR {info['code']}", f"File: {info['file']}",
-             f"Line: {info['line']}", info["message"]]
+    lines = [f"OBSIDIAN ERROR {info['code']}", f"{labels['file']}: {info['file']}",
+             f"{labels['line']}: {info['line']}", info["message"]]
     source = info["source"]
     if source:
         lines.append("    " + source)
@@ -123,8 +201,8 @@ def format_explanation(exc, preferred_file=None, show_traceback=False, source_ma
             lines.append("    " + " " * (col - 1) + "^" * max(1, min(80, end - col)))
         else:
             lines.append("    " + " " * (len(source) - len(source.lstrip())) + "^")
-    lines.extend(["Possible fixes:", *("    " + item for item in info["fixes"]),
-                  "Original: " + info["original"]])
+    lines.extend([labels["fixes"] + ":", *("    " + item for item in info["fixes"]),
+                  labels["original"] + ": " + info["original"]])
     if show_traceback:
         tb = exc.__traceback__
         if preferred_file and tb and not isinstance(exc, SyntaxError):
@@ -137,6 +215,6 @@ def format_explanation(exc, preferred_file=None, show_traceback=False, source_ma
         original_trace = (traceback.format_exception_only(type(exc), exc)
                           if isinstance(exc, SyntaxError) else
                           traceback.format_exception(type(exc), exc, tb))
-        lines.extend(["", "Standard Python traceback:",
+        lines.extend(["", labels["traceback"] + ":",
                       "".join(original_trace).rstrip()])
     return redact("\n".join(lines))

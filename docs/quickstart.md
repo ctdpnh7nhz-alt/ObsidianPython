@@ -62,6 +62,17 @@ Standard has pip and venv. From a project folder:
 obsidian install --dry-run numpy
 obsidian install numpy
 obsidian packages
+obsidian lock
+obsidian sbom --output sbom.json
+obsidian remove --dry-run numpy
 ```
 
-Install from local wheels: `obsidian install --offline --wheelhouse ./wheels numpy==2.5.5`. Packages go into a local `.obsidian-venv`; Lite omits pip and venv. Never install code from a package you don't trust.
+Install from local wheels: `obsidian install --offline --wheelhouse ./wheels numpy==2.5.5`. `obsidian restore --offline --wheelhouse ./wheels` restores the simple exact-version `obsidian.lock`. `obsidian sbom` prints an offline CycloneDX 1.5 inventory from installed package metadata. `obsidian repair` only previews recovery; `obsidian repair --apply` moves a broken environment to a backup before rebuilding it. Packages go into a local `.obsidian-venv`; Lite omits pip and venv. Never install code from a package you don't trust.
+
+## Analyze without running
+
+`obsidian analyze .` scans local Python files for quality and safety patterns, including circular imports. `obsidian security .` shows the security-related subset and exits with status 1 when it finds something. These checks do not execute the project and they can still miss real problems or report harmless code. `obsidian test` runs standard `unittest` discovery.
+
+## Start a project
+
+Run `obsidian new script hello`, `obsidian new server local-api` or `obsidian new database records`. The generator creates a small project and tests, then refuses to touch that destination again if it already exists. Enter the generated folder and run `obsidian test`.

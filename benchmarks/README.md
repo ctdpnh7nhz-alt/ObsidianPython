@@ -6,18 +6,18 @@ Measures warm process startup, peak RSS, idle RSS, numeric loop, file work, JSON
 
 ## Measured on this Linux x86-64 host
 
-AMD EPYC 9V74, CPython 3.14.10, ObsidianPython tools 0.2.0, nine alternating runs per case. Values are medians, rounded. Full raw readings and full hardware/method fields: [Standard JSON](results-local.json), [Lite JSON](results-lite-local.json).
+AMD EPYC 9V74, CPython 3.14.10, ObsidianPython tools 0.3.0, nine alternating runs per case. Values are medians, rounded. Full raw readings and full hardware/method fields: [Standard JSON](results-local.json), [Lite JSON](results-lite-local.json).
 
 | Case | Official baseline | Standard | Official baseline (Lite run) | Lite |
 | --- | ---: | ---: | ---: | ---: |
-| Warm startup, ms | 10.33 | 9.89 | 12.44 | 10.95 |
-| Idle RSS, KiB | 9,212 | 9,008 | 9,228 | 8,916 |
-| Peak startup RSS, KiB | 17,864 | 17,864 | 17,832 | 17,832 |
-| Numeric workload, ms | 23.91 | 23.84 | 23.01 | 22.40 |
-| File workload, ms | 26.09 | 26.50 | 26.20 | 26.40 |
-| JSON workload, ms | 23.78 | 22.05 | 21.99 | 21.45 |
-| Module imports, ms | 61.80 | 63.20 | 61.14 | 64.07 |
-| Failing script + error output, ms | 33.81 | 44.58 | 33.82 | 46.24 |
-| Installed bytes | 245,931,026 | 246,328,610 | 245,931,026 | 27,141,177 |
+| Warm startup, ms | 12.43 | 12.13 | 11.83 | 11.61 |
+| Idle RSS, KiB | 9,156 | 8,972 | 9,204 | 8,916 |
+| Peak startup RSS, KiB | 18,152 | 18,152 | 18,156 | 18,156 |
+| Numeric workload, ms | 24.30 | 24.31 | 23.78 | 23.97 |
+| File workload, ms | 29.00 | 29.75 | 28.38 | 29.34 |
+| JSON workload, ms | 23.09 | 23.23 | 22.82 | 22.52 |
+| Module imports, ms | 68.96 | 71.07 | 68.11 | 68.40 |
+| Failing script + error output, ms | 42.82 | 54.21 | 37.28 | 53.69 |
+| Installed bytes | 245,931,026 | 246,378,636 | 245,931,026 | 27,191,203 |
 
-These are local observations, not portable speed claims. The baseline and Standard are copies of one build; their small timing differences are measurement noise or environment effects. Lite takes about **89% less installed space** than the baseline here because it removes development files and strips debug symbols. The 20% idle memory and 15% startup speed targets were **not demonstrated**; error reporting added roughly 11–12 ms to this small failing program. Controlled cold startup was **not measured**.
+These are local observations, not portable speed claims. The baseline and Standard are copies of one build; their small timing differences are measurement noise or environment effects. Lite takes about **89% less installed space** than the baseline here because it removes development files and strips debug symbols. The 20% idle memory and 15% startup speed targets were **not demonstrated**; error reporting added about 11 ms on Standard and 16 ms on Lite to this small failing program. Controlled cold startup was **not measured**.

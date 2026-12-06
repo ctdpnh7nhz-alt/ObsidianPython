@@ -5,9 +5,9 @@
   "cpu_count": 9,
   "memory_total_kib": 10206448,
   "disk_total_bytes": 20957446144,
-  "disk_free_bytes_at_start": 17832427520,
+  "disk_free_bytes_at_start": 17831456768,
   "python_version": "3.14.10",
-  "obsidian_tools_version": "0.2.0",
+  "obsidian_tools_version": "0.3.0",
   "repeats": 9,
   "units": {
     "wall": "ms",
@@ -20,436 +20,436 @@
     "reference": "/workspace/scratch/f4544ea6f969/ObsidianPython/.build/reference/bin/python3",
     "obsidian": "/workspace/scratch/f4544ea6f969/ObsidianPython/dist/ObsidianPython-Standard/bin/python3",
     "reference_install_size_bytes": 245931026,
-    "obsidian_install_size_bytes": 246328610
+    "obsidian_install_size_bytes": 246378636
   },
   "results": {
     "startup": {
       "reference": {
         "raw": [
           {
-            "wall_ms": 17.4087,
-            "peak_rss_kib": 17864
+            "wall_ms": 10.6358,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 9.8393,
-            "peak_rss_kib": 17864
+            "wall_ms": 12.4274,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 10.3337,
-            "peak_rss_kib": 17864
+            "wall_ms": 10.7861,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 10.554,
-            "peak_rss_kib": 17864
+            "wall_ms": 10.342,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 11.6067,
-            "peak_rss_kib": 17864
+            "wall_ms": 10.8796,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 10.6517,
-            "peak_rss_kib": 17864
+            "wall_ms": 12.4705,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 9.5168,
-            "peak_rss_kib": 17864
+            "wall_ms": 12.7414,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 10.2253,
-            "peak_rss_kib": 17864
+            "wall_ms": 12.9864,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 9.5454,
-            "peak_rss_kib": 17864
+            "wall_ms": 12.6567,
+            "peak_rss_kib": 18152
           }
         ],
-        "median_wall_ms": 10.3337,
-        "median_peak_rss_kib": 17864
+        "median_wall_ms": 12.4274,
+        "median_peak_rss_kib": 18152
       },
       "obsidian": {
         "raw": [
           {
-            "wall_ms": 9.6971,
-            "peak_rss_kib": 17864
+            "wall_ms": 13.6309,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 13.067,
-            "peak_rss_kib": 17864
+            "wall_ms": 10.861,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 10.353,
-            "peak_rss_kib": 17864
+            "wall_ms": 10.6596,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 9.17,
-            "peak_rss_kib": 17864
+            "wall_ms": 14.1386,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 9.9781,
-            "peak_rss_kib": 17864
+            "wall_ms": 12.1339,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 9.8876,
-            "peak_rss_kib": 17864
+            "wall_ms": 13.4349,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 9.8841,
-            "peak_rss_kib": 17864
+            "wall_ms": 13.2049,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 9.3326,
-            "peak_rss_kib": 17864
+            "wall_ms": 11.8116,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 10.2358,
-            "peak_rss_kib": 17864
+            "wall_ms": 11.8693,
+            "peak_rss_kib": 18152
           }
         ],
-        "median_wall_ms": 9.8876,
-        "median_peak_rss_kib": 17864
+        "median_wall_ms": 12.1339,
+        "median_peak_rss_kib": 18152
       }
     },
     "numeric": {
       "reference": {
         "raw": [
           {
-            "wall_ms": 22.704,
-            "peak_rss_kib": 17864
+            "wall_ms": 23.261,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 24.2081,
-            "peak_rss_kib": 17864
+            "wall_ms": 25.4787,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 24.8119,
-            "peak_rss_kib": 17864
+            "wall_ms": 23.7487,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 23.9871,
-            "peak_rss_kib": 17864
+            "wall_ms": 24.2998,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 22.3556,
-            "peak_rss_kib": 17864
+            "wall_ms": 24.9349,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 24.9066,
-            "peak_rss_kib": 17864
+            "wall_ms": 23.3753,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 23.9131,
-            "peak_rss_kib": 17864
+            "wall_ms": 29.172,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 23.6298,
-            "peak_rss_kib": 17864
+            "wall_ms": 24.6775,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 22.2749,
-            "peak_rss_kib": 17864
+            "wall_ms": 22.5006,
+            "peak_rss_kib": 18152
           }
         ],
-        "median_wall_ms": 23.9131,
-        "median_peak_rss_kib": 17864
+        "median_wall_ms": 24.2998,
+        "median_peak_rss_kib": 18152
       },
       "obsidian": {
         "raw": [
           {
-            "wall_ms": 22.4492,
-            "peak_rss_kib": 17864
+            "wall_ms": 22.6364,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 23.4974,
-            "peak_rss_kib": 17864
+            "wall_ms": 21.9215,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 26.5453,
-            "peak_rss_kib": 17864
+            "wall_ms": 26.5691,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 23.4861,
-            "peak_rss_kib": 17864
+            "wall_ms": 24.8284,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 23.952,
-            "peak_rss_kib": 17864
+            "wall_ms": 22.3685,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 23.8404,
-            "peak_rss_kib": 17864
+            "wall_ms": 27.8039,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 27.1517,
-            "peak_rss_kib": 17864
+            "wall_ms": 29.7491,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 23.1211,
-            "peak_rss_kib": 17864
+            "wall_ms": 24.3094,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 25.8939,
-            "peak_rss_kib": 17864
+            "wall_ms": 24.0666,
+            "peak_rss_kib": 18152
           }
         ],
-        "median_wall_ms": 23.8404,
-        "median_peak_rss_kib": 17864
+        "median_wall_ms": 24.3094,
+        "median_peak_rss_kib": 18152
       }
     },
     "json": {
       "reference": {
         "raw": [
           {
-            "wall_ms": 24.9119,
-            "peak_rss_kib": 17864
+            "wall_ms": 27.6671,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 23.7824,
-            "peak_rss_kib": 17864
+            "wall_ms": 21.8943,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 23.88,
-            "peak_rss_kib": 17864
+            "wall_ms": 23.0898,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 23.4575,
-            "peak_rss_kib": 17864
+            "wall_ms": 23.4324,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 21.8034,
-            "peak_rss_kib": 17864
+            "wall_ms": 22.9424,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 24.8704,
-            "peak_rss_kib": 17864
+            "wall_ms": 22.7369,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 27.4108,
-            "peak_rss_kib": 17864
+            "wall_ms": 24.013,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 23.6163,
-            "peak_rss_kib": 17864
+            "wall_ms": 23.1571,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 21.1184,
-            "peak_rss_kib": 17864
+            "wall_ms": 21.106,
+            "peak_rss_kib": 18152
           }
         ],
-        "median_wall_ms": 23.7824,
-        "median_peak_rss_kib": 17864
+        "median_wall_ms": 23.0898,
+        "median_peak_rss_kib": 18152
       },
       "obsidian": {
         "raw": [
           {
-            "wall_ms": 30.8067,
-            "peak_rss_kib": 17864
+            "wall_ms": 23.2267,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 29.1478,
-            "peak_rss_kib": 17864
+            "wall_ms": 31.0832,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 21.5845,
-            "peak_rss_kib": 17864
+            "wall_ms": 23.0937,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 29.9302,
-            "peak_rss_kib": 17864
+            "wall_ms": 23.2963,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 20.292,
-            "peak_rss_kib": 17864
+            "wall_ms": 22.1089,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 21.1226,
-            "peak_rss_kib": 17864
+            "wall_ms": 21.6191,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 21.6733,
-            "peak_rss_kib": 17864
+            "wall_ms": 38.7313,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 37.2368,
-            "peak_rss_kib": 17864
+            "wall_ms": 23.6892,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 22.0458,
-            "peak_rss_kib": 17864
+            "wall_ms": 21.757,
+            "peak_rss_kib": 18152
           }
         ],
-        "median_wall_ms": 22.0458,
-        "median_peak_rss_kib": 17864
+        "median_wall_ms": 23.2267,
+        "median_peak_rss_kib": 18152
       }
     },
     "file": {
       "reference": {
         "raw": [
           {
-            "wall_ms": 26.0859,
-            "peak_rss_kib": 17864
+            "wall_ms": 34.8627,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 36.9841,
-            "peak_rss_kib": 17864
+            "wall_ms": 30.0644,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 32.1924,
-            "peak_rss_kib": 17864
+            "wall_ms": 28.0393,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 24.805,
-            "peak_rss_kib": 17864
+            "wall_ms": 28.3691,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 27.1714,
-            "peak_rss_kib": 17864
+            "wall_ms": 29.0013,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 29.7429,
-            "peak_rss_kib": 17864
+            "wall_ms": 33.0046,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 25.3649,
-            "peak_rss_kib": 17864
+            "wall_ms": 27.9693,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 24.7898,
-            "peak_rss_kib": 17864
+            "wall_ms": 29.465,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 25.6909,
-            "peak_rss_kib": 17864
+            "wall_ms": 27.9438,
+            "peak_rss_kib": 18152
           }
         ],
-        "median_wall_ms": 26.0859,
-        "median_peak_rss_kib": 17864
+        "median_wall_ms": 29.0013,
+        "median_peak_rss_kib": 18152
       },
       "obsidian": {
         "raw": [
           {
-            "wall_ms": 26.6725,
-            "peak_rss_kib": 17864
+            "wall_ms": 32.0725,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 30.0384,
-            "peak_rss_kib": 17864
+            "wall_ms": 26.8768,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 25.9475,
-            "peak_rss_kib": 17864
+            "wall_ms": 32.4678,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 28.1117,
-            "peak_rss_kib": 17864
+            "wall_ms": 29.7529,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 26.4989,
-            "peak_rss_kib": 17864
+            "wall_ms": 28.7108,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 31.8385,
-            "peak_rss_kib": 17864
+            "wall_ms": 30.9958,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 25.9944,
-            "peak_rss_kib": 17864
+            "wall_ms": 26.524,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 24.6268,
-            "peak_rss_kib": 17864
+            "wall_ms": 29.0032,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 24.5179,
-            "peak_rss_kib": 17864
+            "wall_ms": 29.8211,
+            "peak_rss_kib": 18152
           }
         ],
-        "median_wall_ms": 26.4989,
-        "median_peak_rss_kib": 17864
+        "median_wall_ms": 29.7529,
+        "median_peak_rss_kib": 18152
       }
     },
     "imports": {
       "reference": {
         "raw": [
           {
-            "wall_ms": 59.8534,
-            "peak_rss_kib": 19696
+            "wall_ms": 63.0316,
+            "peak_rss_kib": 19704
           },
           {
-            "wall_ms": 78.2399,
-            "peak_rss_kib": 19688
+            "wall_ms": 76.3737,
+            "peak_rss_kib": 19952
           },
           {
-            "wall_ms": 61.0829,
+            "wall_ms": 64.7779,
+            "peak_rss_kib": 19972
+          },
+          {
+            "wall_ms": 68.9599,
             "peak_rss_kib": 19768
           },
           {
-            "wall_ms": 59.9924,
-            "peak_rss_kib": 19688
+            "wall_ms": 61.1726,
+            "peak_rss_kib": 19712
           },
           {
-            "wall_ms": 61.8992,
-            "peak_rss_kib": 19696
+            "wall_ms": 65.8385,
+            "peak_rss_kib": 19748
           },
           {
-            "wall_ms": 67.3817,
+            "wall_ms": 70.7211,
             "peak_rss_kib": 19676
           },
           {
-            "wall_ms": 71.9919,
-            "peak_rss_kib": 19680
-          },
-          {
-            "wall_ms": 61.802,
-            "peak_rss_kib": 19716
-          },
-          {
-            "wall_ms": 60.1538,
+            "wall_ms": 75.4891,
             "peak_rss_kib": 19788
+          },
+          {
+            "wall_ms": 70.5101,
+            "peak_rss_kib": 19668
           }
         ],
-        "median_wall_ms": 61.802,
-        "median_peak_rss_kib": 19696
+        "median_wall_ms": 68.9599,
+        "median_peak_rss_kib": 19748
       },
       "obsidian": {
         "raw": [
           {
-            "wall_ms": 60.7365,
-            "peak_rss_kib": 19604
+            "wall_ms": 70.9079,
+            "peak_rss_kib": 19676
           },
           {
-            "wall_ms": 60.8216,
+            "wall_ms": 68.9418,
+            "peak_rss_kib": 19600
+          },
+          {
+            "wall_ms": 71.0664,
+            "peak_rss_kib": 19612
+          },
+          {
+            "wall_ms": 72.9429,
+            "peak_rss_kib": 19648
+          },
+          {
+            "wall_ms": 62.4502,
+            "peak_rss_kib": 19660
+          },
+          {
+            "wall_ms": 62.8166,
             "peak_rss_kib": 19652
           },
           {
-            "wall_ms": 60.2454,
-            "peak_rss_kib": 19596
-          },
-          {
-            "wall_ms": 59.089,
+            "wall_ms": 74.0544,
             "peak_rss_kib": 19592
           },
           {
-            "wall_ms": 82.8718,
-            "peak_rss_kib": 19676
+            "wall_ms": 71.8485,
+            "peak_rss_kib": 19588
           },
           {
-            "wall_ms": 68.3928,
-            "peak_rss_kib": 19612
-          },
-          {
-            "wall_ms": 75.1899,
-            "peak_rss_kib": 19612
-          },
-          {
-            "wall_ms": 69.3126,
-            "peak_rss_kib": 19676
-          },
-          {
-            "wall_ms": 63.195,
-            "peak_rss_kib": 19596
+            "wall_ms": 119.5965,
+            "peak_rss_kib": 19568
           }
         ],
-        "median_wall_ms": 63.195,
+        "median_wall_ms": 71.0664,
         "median_peak_rss_kib": 19612
       }
     },
@@ -457,202 +457,202 @@
       "reference": {
         "raw": [
           {
-            "wall_ms": 9.7457,
-            "peak_rss_kib": 17864
+            "wall_ms": 12.8865,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 11.6991,
-            "peak_rss_kib": 17864
+            "wall_ms": 10.9162,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 10.4398,
-            "peak_rss_kib": 17864
+            "wall_ms": 10.1547,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 10.0058,
-            "peak_rss_kib": 17864
+            "wall_ms": 15.8647,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 9.2529,
-            "peak_rss_kib": 17864
+            "wall_ms": 11.7281,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 9.6674,
-            "peak_rss_kib": 17864
+            "wall_ms": 12.5277,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 9.6013,
-            "peak_rss_kib": 17864
+            "wall_ms": 11.2531,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 9.9707,
-            "peak_rss_kib": 17864
+            "wall_ms": 10.2353,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 10.6401,
-            "peak_rss_kib": 17864
+            "wall_ms": 9.8982,
+            "peak_rss_kib": 18152
           }
         ],
-        "median_wall_ms": 9.9707,
-        "median_peak_rss_kib": 17864
+        "median_wall_ms": 11.2531,
+        "median_peak_rss_kib": 18152
       },
       "obsidian": {
         "raw": [
           {
-            "wall_ms": 9.5847,
-            "peak_rss_kib": 17864
+            "wall_ms": 15.8812,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 10.7129,
-            "peak_rss_kib": 17864
+            "wall_ms": 11.0241,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 9.6566,
-            "peak_rss_kib": 17864
+            "wall_ms": 11.274,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 10.8615,
-            "peak_rss_kib": 17864
+            "wall_ms": 11.2739,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 10.9127,
-            "peak_rss_kib": 17864
+            "wall_ms": 12.5874,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 10.6792,
-            "peak_rss_kib": 17864
+            "wall_ms": 11.4892,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 10.7313,
-            "peak_rss_kib": 17864
+            "wall_ms": 13.1577,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 10.5269,
-            "peak_rss_kib": 17864
+            "wall_ms": 10.3762,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 10.3143,
-            "peak_rss_kib": 17864
+            "wall_ms": 10.9248,
+            "peak_rss_kib": 18152
           }
         ],
-        "median_wall_ms": 10.6792,
-        "median_peak_rss_kib": 17864
+        "median_wall_ms": 11.274,
+        "median_peak_rss_kib": 18152
       }
     },
     "idle_rss_kib": {
       "reference": {
         "raw": [
-          9192,
+          9280,
+          9004,
+          9076,
+          9216,
           9124,
-          9196,
-          9228,
-          9196,
-          9284,
+          9156,
+          9252,
           9212,
-          9240,
-          9292
+          9148
         ],
-        "median": 9212
+        "median": 9156
       },
       "obsidian": {
         "raw": [
-          9080,
+          9100,
           8944,
-          8968,
-          8952,
-          9012,
+          8984,
+          9032,
+          8980,
+          8972,
+          8944,
           8940,
-          9020,
-          9044,
-          9008
+          8936
         ],
-        "median": 9008
+        "median": 8972
       }
     },
     "error_reporting": {
       "reference": {
         "raw": [
           {
-            "wall_ms": 31.9733,
-            "peak_rss_kib": 17864
+            "wall_ms": 42.8238,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 33.8085,
-            "peak_rss_kib": 17864
+            "wall_ms": 35.1559,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 31.3762,
-            "peak_rss_kib": 17864
+            "wall_ms": 45.8273,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 38.8721,
-            "peak_rss_kib": 17864
+            "wall_ms": 54.9027,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 31.7599,
-            "peak_rss_kib": 17864
+            "wall_ms": 48.0532,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 34.9685,
-            "peak_rss_kib": 17864
+            "wall_ms": 39.3797,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 35.3768,
-            "peak_rss_kib": 17864
+            "wall_ms": 36.0895,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 35.7085,
-            "peak_rss_kib": 17864
+            "wall_ms": 43.4717,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 33.8076,
-            "peak_rss_kib": 17864
+            "wall_ms": 36.8054,
+            "peak_rss_kib": 18152
           }
         ],
-        "median_wall_ms": 33.8085,
-        "median_peak_rss_kib": 17864
+        "median_wall_ms": 42.8238,
+        "median_peak_rss_kib": 18152
       },
       "obsidian": {
         "raw": [
           {
-            "wall_ms": 45.734,
-            "peak_rss_kib": 17864
+            "wall_ms": 54.2125,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 43.2323,
-            "peak_rss_kib": 17864
+            "wall_ms": 58.9299,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 43.8977,
-            "peak_rss_kib": 17864
+            "wall_ms": 52.5134,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 45.2193,
-            "peak_rss_kib": 17864
+            "wall_ms": 51.9273,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 48.8409,
-            "peak_rss_kib": 17864
+            "wall_ms": 61.0073,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 44.3168,
-            "peak_rss_kib": 17864
+            "wall_ms": 60.0149,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 43.6452,
-            "peak_rss_kib": 17864
+            "wall_ms": 49.059,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 44.5783,
-            "peak_rss_kib": 17864
+            "wall_ms": 65.2591,
+            "peak_rss_kib": 18152
           },
           {
-            "wall_ms": 49.7612,
-            "peak_rss_kib": 17864
+            "wall_ms": 53.6161,
+            "peak_rss_kib": 18152
           }
         ],
-        "median_wall_ms": 44.5783,
-        "median_peak_rss_kib": 17864
+        "median_wall_ms": 54.2125,
+        "median_peak_rss_kib": 18152
       }
     }
   }

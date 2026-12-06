@@ -22,6 +22,9 @@ repeat(2, show, "You can do this")
 obsidian run hello.py
 obsidian check hello.py
 obsidian analyze hello.py
+obsidian security .
+obsidian test
+obsidian new server my-api
 obsidian install --dry-run numpy
 ```
 
@@ -39,7 +42,10 @@ Run `dist/ObsidianPython-Standard/bin/obsidian doctor` after building. The Linux
 ## Learn and inspect
 
 - [Five-minute tutorials](docs/quickstart.md)
+- [Core SDK reference](docs/sdk.md)
 - [Natural Mode grammar](docs/natural.md)
+- [Offline analyzer rules](docs/intelligence.md)
+- [Tested project starters](docs/templates.md)
 - [Error codes](docs/errors.md)
 - [Architecture](docs/architecture.md)
 - [Benchmarks with raw measurements](benchmarks/README.md)

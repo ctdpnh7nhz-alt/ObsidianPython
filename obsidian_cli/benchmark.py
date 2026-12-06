@@ -9,6 +9,8 @@ import sys
 import tempfile
 import time
 
+from . import VERSION
+
 
 WORKLOADS = {
     "startup": "pass",
@@ -88,7 +90,7 @@ def benchmark(reference, output=None, repeats=9):
               "cpu_count": os.cpu_count(), "memory_total_kib": memory_total_kib,
               "disk_total_bytes": disk.f_blocks * disk.f_frsize,
               "disk_free_bytes_at_start": disk.f_bavail * disk.f_frsize,
-              "python_version": version, "obsidian_tools_version": "0.2.0", "repeats": repeats,
+              "python_version": version, "obsidian_tools_version": VERSION, "repeats": repeats,
               "units": {"wall": "ms", "peak_rss": "KiB", "install_size": "bytes"},
               "method": "Alternating processes, per-child wait4 max RSS, monotonic wall clock and live /proc idle RSS. Warm runs follow an unrecorded warmup.",
               "limitations": "Cold startup requires a controlled cache drop and is UNMEASURED. CPU load, filesystem cache and allocator noise affect results. Two copies of the SAME build isolate packaging differences, not build-flag speedups.",
