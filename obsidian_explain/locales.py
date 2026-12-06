@@ -1,0 +1,40 @@
+"""Small built-in locale catalog. Missing extension entries fall back to English."""
+
+SPANISH_RULES = {
+    "E1001": ("Python no pudo leer esta línea como código válido.", "Revisa la puntuación, los paréntesis y las comillas cerca del marcador."),
+    "E1002": ("El espacio de esta línea no coincide con su bloque.", "Alinea la línea con las cercanas y usa espacios de forma consistente."),
+    "E1003": ("Este nombre no se ha definido aquí.", "Revisa cómo está escrito o defínelo antes de usarlo."),
+    "E1004": ("Una operación recibió un valor del tipo incorrecto.", "Revisa los tipos y convierte valores solo si coincide con tu intención."),
+    "E1005": ("El tipo es válido pero este valor no lo es.", "Revisa el formato o intervalo permitido para el valor."),
+    "E1006": ("La secuencia no tiene un elemento en esa posición.", "Comprueba la longitud antes de acceder al índice."),
+    "E1007": ("Esta clave no existe en el diccionario.", "Revisa las claves disponibles o usa .get() si puede faltar."),
+    "E1008": ("Este objeto no tiene el atributo solicitado.", "Revisa el tipo del objeto y cómo está escrito el atributo."),
+    "E1009": ("Python no pudo encontrar este módulo.", "Revisa el nombre y los paquetes instalados en este intérprete."),
+    "E1010": ("Python encontró el módulo pero no pudo importar la parte solicitada.", "Revisa el nombre importado y posibles importaciones circulares."),
+    "E1011": ("Un cálculo intentó dividir entre cero.", "Comprueba el divisor antes de dividir."),
+    "E1012": ("Python no pudo encontrar el archivo o la carpeta.", "Revisa la ruta y la carpeta de trabajo actual."),
+    "E1013": ("El sistema operativo rechazó el acceso.", "Revisa los permisos y la ruta elegida."),
+    "E1014": ("Una función se llamó a sí misma demasiadas veces.", "Comprueba que la recursión llegue a una condición de parada."),
+    "E1015": ("El texto no se pudo codificar o decodificar con esta codificación.", "Revisa la codificación real y especifícala de forma explícita."),
+    "E1016": ("Python no pudo reservar suficiente memoria.", "Procesa los datos en partes más pequeñas o reduce el uso de memoria."),
+    "E1017": ("Una aserción resultó falsa.", "Revisa la condición y los valores que recibió."),
+    "E1018": ("El valor es demasiado grande para esta operación.", "Revisa las entradas y el intervalo numérico compatible."),
+    "E1101": ("Falló una conexión de red.", "Revisa la dirección, la conexión y si el servicio remoto está disponible."),
+    "E1102": ("La operación superó su tiempo límite.", "Revisa la conexión o la carga y usa un tiempo límite y reintentos adecuados."),
+    "E1103": ("Este texto no es JSON válido.", "Revisa la línea y columna indicadas por si faltan comas, comillas o corchetes."),
+    "E1104": ("SQLite no pudo completar la operación.", "Revisa el SQL, el esquema, los parámetros y los permisos de la base de datos."),
+    "E1105": ("Un programa externo terminó con un estado de error.", "Revisa el código de salida y el texto de error capturado."),
+    "E1106": ("Falló una conexión TLS segura.", "Revisa el dominio, los certificados, el reloj del sistema y la configuración TLS."),
+    "E1107": ("Esta configuración TOML no es válida.", "Revisa la ubicación indicada por si hay claves, valores o tablas inválidas."),
+    "E1108": ("El servidor web devolvió un error HTTP.", "Revisa el estado, la ruta, la autenticación y la respuesta del servidor."),
+    "E1109": ("No se pudo resolver el nombre de red.", "Revisa el dominio, cómo está escrito y la conexión DNS."),
+    "E1110": ("No se pudo leer correctamente este archivo de configuración.", "Revisa sus secciones, claves y entradas duplicadas."),
+    "E1999": ("El programa produjo una excepción.", "Lee el error original de abajo para obtener detalles."),
+}
+
+LABELS = {
+    "en": {"file": "File", "line": "Line", "fixes": "Possible fixes",
+           "original": "Original", "traceback": "Standard Python traceback"},
+    "es": {"file": "Archivo", "line": "Línea", "fixes": "Posibles soluciones",
+           "original": "Original", "traceback": "Rastreo estándar de Python"},
+}

@@ -49,8 +49,8 @@ for edition in Standard Lite; do
   cp -a .build/reference/. "$target/"
   site="$target/lib/python3.14/site-packages"
   mkdir -p "$site"
-  cp -a obsidian_cli obsidian_explain obsidian_sdk obsidian_natural obsidian_intelligence obsidian_packages "$site/"
-  find "$site/obsidian_cli" "$site/obsidian_explain" "$site/obsidian_sdk" "$site/obsidian_natural" "$site/obsidian_intelligence" "$site/obsidian_packages" -name __pycache__ -type d -prune -exec rm -rf {} +
+  cp -a obsidian_cli obsidian_explain obsidian_sdk obsidian_natural obsidian_intelligence obsidian_packages obsidian_templates "$site/"
+  find "$site/obsidian_cli" "$site/obsidian_explain" "$site/obsidian_sdk" "$site/obsidian_natural" "$site/obsidian_intelligence" "$site/obsidian_packages" "$site/obsidian_templates" -name __pycache__ -type d -prune -exec rm -rf {} +
   cp packaging/obsidian-launcher "$target/bin/obsidian"
   cp packaging/PSF-LICENSE "$target/LICENSE.python"
   cp LICENSE NOTICE "$target/"

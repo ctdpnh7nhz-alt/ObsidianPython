@@ -9,12 +9,15 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 class Server:
     """Serve registered static pages and JSON GET endpoints on localhost."""
 
-    def __init__(self, *, host="127.0.0.1", port=8000):
+    def __init__(self, *, host="127.0.0.1", port=8000, log_requests=False):
         if host not in ("127.0.0.1", "localhost"):
             raise ValueError("development Server binds to localhost only")
         if isinstance(port, bool) or not isinstance(port, int) or not 0 <= port <= 65535:
             raise ValueError("port must be an integer from 0 to 65535")
+        if not isinstance(log_requests, bool):
+            raise TypeError("log_requests must be true or false")
         self.host, self.port = host, port
+        self.log_requests = log_requests
         self._routes = {}
         self._httpd = None
         self._thread = None
@@ -30,14 +33,19 @@ class Server:
         self._route(path, html.escape(text), "page")
 
     def api(self, path, **data):
-        self._route(path, json.dumps(data, ensure_ascii=False), "json")
+        self._route(path, json.dumps(data, ensure_ascii=False, allow_nan=False), "json")
 
     def start(self, *, background=False):
         if self._httpd is not None:
             raise RuntimeError("server already started")
         routes = dict(self._routes)
+        log_requests = self.log_requests
 
         class Handler(BaseHTTPRequestHandler):
+            def log_message(self, format, *args):
+                if log_requests:
+                    super().log_message(format, *args)
+
             def do_GET(self):
                 route = routes.get(self.path)
                 if route is None:
@@ -49,6 +57,8 @@ class Server:
                 self.send_header("Content-Type", "application/json; charset=utf-8" if kind == "json" else "text/html; charset=utf-8")
                 self.send_header("Content-Length", str(len(body)))
                 self.send_header("X-Content-Type-Options", "nosniff")
+                self.send_header("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")
+                self.send_header("Referrer-Policy", "no-referrer")
                 self.send_header("Cache-Control", "no-store")
                 self.end_headers()
                 self.wfile.write(body)

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "obsidianpython-tools"
-version = "0.2.0"
+version = "0.3.0"
 description = "Offline error explanations and command line tools for CPython"
 requires-python = ">=3.12"
 license = "MIT"
@@ -14,4 +14,4 @@ authors = [{name = "ObsidianPython contributors"}]
 obsidian = "obsidian_cli.__main__:main"
 
 [tool.setuptools.packages.find]
-include = ["obsidian_cli*", "obsidian_explain*", "obsidian_sdk*", "obsidian_natural*", "obsidian_intelligence*", "obsidian_packages*"]
+include = ["obsidian_cli*", "obsidian_explain*", "obsidian_sdk*", "obsidian_natural*", "obsidian_intelligence*", "obsidian_packages*", "obsidian_templates*"]

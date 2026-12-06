@@ -76,7 +76,7 @@ def get_json(url, *, timeout=10, max_bytes=2_000_000):
         raise ValueError("get_json needs an HTTPS URL without embedded credentials")
     if not 0 < timeout <= 120 or not 0 < max_bytes <= 20_000_000:
         raise ValueError("timeout or response limit is outside the supported range")
-    request = Request(url, headers={"Accept": "application/json", "User-Agent": "ObsidianPython/0.2"})
+    request = Request(url, headers={"Accept": "application/json", "User-Agent": "ObsidianPython/0.3"})
     with build_opener(_NoRedirect()).open(request, timeout=timeout) as response:
         content = response.read(max_bytes + 1)
         if len(content) > max_bytes:
