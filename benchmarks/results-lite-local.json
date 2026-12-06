@@ -1,0 +1,659 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "processor": "AMD EPYC 9V74 80-Core Processor",
+  "cpu_count": 9,
+  "memory_total_kib": 10206448,
+  "disk_total_bytes": 20957446144,
+  "disk_free_bytes_at_start": 17832153088,
+  "python_version": "3.14.10",
+  "obsidian_tools_version": "0.2.0",
+  "repeats": 9,
+  "units": {
+    "wall": "ms",
+    "peak_rss": "KiB",
+    "install_size": "bytes"
+  },
+  "method": "Alternating processes, per-child wait4 max RSS, monotonic wall clock and live /proc idle RSS. Warm runs follow an unrecorded warmup.",
+  "limitations": "Cold startup requires a controlled cache drop and is UNMEASURED. CPU load, filesystem cache and allocator noise affect results. Two copies of the SAME build isolate packaging differences, not build-flag speedups.",
+  "interpreters": {
+    "reference": "/workspace/scratch/f4544ea6f969/ObsidianPython/.build/reference/bin/python3",
+    "obsidian": "/workspace/scratch/f4544ea6f969/ObsidianPython/dist/ObsidianPython-Lite/bin/python3",
+    "reference_install_size_bytes": 245931026,
+    "obsidian_install_size_bytes": 27141177
+  },
+  "results": {
+    "startup": {
+      "reference": {
+        "raw": [
+          {
+            "wall_ms": 11.8796,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 13.5738,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 11.4372,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 34.2716,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 12.4392,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 16.9432,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 13.3237,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 10.3945,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 9.9724,
+            "peak_rss_kib": 17832
+          }
+        ],
+        "median_wall_ms": 12.4392,
+        "median_peak_rss_kib": 17832
+      },
+      "obsidian": {
+        "raw": [
+          {
+            "wall_ms": 10.9502,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 10.6272,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 11.0773,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 9.7942,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 10.7571,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 12.791,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 11.0369,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 11.8018,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 10.6336,
+            "peak_rss_kib": 17832
+          }
+        ],
+        "median_wall_ms": 10.9502,
+        "median_peak_rss_kib": 17832
+      }
+    },
+    "numeric": {
+      "reference": {
+        "raw": [
+          {
+            "wall_ms": 22.8271,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 21.8344,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 27.9363,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 22.3078,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 22.0392,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 23.7173,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 23.0064,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 23.3441,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 25.2678,
+            "peak_rss_kib": 17832
+          }
+        ],
+        "median_wall_ms": 23.0064,
+        "median_peak_rss_kib": 17832
+      },
+      "obsidian": {
+        "raw": [
+          {
+            "wall_ms": 23.1275,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 22.4025,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 23.853,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 22.2421,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 22.3965,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 22.1756,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 21.8983,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 23.7656,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 22.345,
+            "peak_rss_kib": 17832
+          }
+        ],
+        "median_wall_ms": 22.3965,
+        "median_peak_rss_kib": 17832
+      }
+    },
+    "json": {
+      "reference": {
+        "raw": [
+          {
+            "wall_ms": 20.6757,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 20.8803,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 20.196,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 22.4486,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 22.1046,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 23.2511,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 22.3459,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 21.5155,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 21.9851,
+            "peak_rss_kib": 17832
+          }
+        ],
+        "median_wall_ms": 21.9851,
+        "median_peak_rss_kib": 17832
+      },
+      "obsidian": {
+        "raw": [
+          {
+            "wall_ms": 21.2641,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 20.2112,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 22.3107,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 20.8553,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 23.2391,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 20.9953,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 22.6801,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 21.446,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 21.5095,
+            "peak_rss_kib": 17832
+          }
+        ],
+        "median_wall_ms": 21.446,
+        "median_peak_rss_kib": 17832
+      }
+    },
+    "file": {
+      "reference": {
+        "raw": [
+          {
+            "wall_ms": 27.3165,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 25.0595,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 25.6171,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 25.3719,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 26.2012,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 28.188,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 26.5866,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 25.169,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 30.1019,
+            "peak_rss_kib": 17832
+          }
+        ],
+        "median_wall_ms": 26.2012,
+        "median_peak_rss_kib": 17832
+      },
+      "obsidian": {
+        "raw": [
+          {
+            "wall_ms": 29.4629,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 24.826,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 25.3417,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 26.4014,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 26.2176,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 25.7206,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 34.2678,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 26.4393,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 27.3263,
+            "peak_rss_kib": 17832
+          }
+        ],
+        "median_wall_ms": 26.4014,
+        "median_peak_rss_kib": 17832
+      }
+    },
+    "imports": {
+      "reference": {
+        "raw": [
+          {
+            "wall_ms": 60.858,
+            "peak_rss_kib": 19720
+          },
+          {
+            "wall_ms": 61.1247,
+            "peak_rss_kib": 19696
+          },
+          {
+            "wall_ms": 59.6202,
+            "peak_rss_kib": 19760
+          },
+          {
+            "wall_ms": 61.1352,
+            "peak_rss_kib": 19800
+          },
+          {
+            "wall_ms": 59.2602,
+            "peak_rss_kib": 19848
+          },
+          {
+            "wall_ms": 65.1634,
+            "peak_rss_kib": 19928
+          },
+          {
+            "wall_ms": 66.5529,
+            "peak_rss_kib": 19780
+          },
+          {
+            "wall_ms": 61.9353,
+            "peak_rss_kib": 19720
+          },
+          {
+            "wall_ms": 67.2945,
+            "peak_rss_kib": 19660
+          }
+        ],
+        "median_wall_ms": 61.1352,
+        "median_peak_rss_kib": 19760
+      },
+      "obsidian": {
+        "raw": [
+          {
+            "wall_ms": 69.2855,
+            "peak_rss_kib": 19492
+          },
+          {
+            "wall_ms": 59.6447,
+            "peak_rss_kib": 19376
+          },
+          {
+            "wall_ms": 64.0688,
+            "peak_rss_kib": 19528
+          },
+          {
+            "wall_ms": 65.0801,
+            "peak_rss_kib": 19356
+          },
+          {
+            "wall_ms": 65.9719,
+            "peak_rss_kib": 19460
+          },
+          {
+            "wall_ms": 61.8554,
+            "peak_rss_kib": 19532
+          },
+          {
+            "wall_ms": 61.9954,
+            "peak_rss_kib": 19392
+          },
+          {
+            "wall_ms": 62.506,
+            "peak_rss_kib": 19372
+          },
+          {
+            "wall_ms": 67.6671,
+            "peak_rss_kib": 19516
+          }
+        ],
+        "median_wall_ms": 64.0688,
+        "median_peak_rss_kib": 19460
+      }
+    },
+    "error": {
+      "reference": {
+        "raw": [
+          {
+            "wall_ms": 16.3036,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 10.3659,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 10.0933,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 10.189,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 11.2868,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 10.3069,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 9.9391,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 10.2861,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 10.9803,
+            "peak_rss_kib": 17832
+          }
+        ],
+        "median_wall_ms": 10.3069,
+        "median_peak_rss_kib": 17832
+      },
+      "obsidian": {
+        "raw": [
+          {
+            "wall_ms": 13.8249,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 10.3227,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 10.6277,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 9.996,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 10.9971,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 10.6197,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 11.5171,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 11.0937,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 10.8468,
+            "peak_rss_kib": 17832
+          }
+        ],
+        "median_wall_ms": 10.8468,
+        "median_peak_rss_kib": 17832
+      }
+    },
+    "idle_rss_kib": {
+      "reference": {
+        "raw": [
+          9288,
+          9228,
+          9184,
+          9280,
+          9212,
+          9376,
+          9444,
+          9128,
+          9028
+        ],
+        "median": 9228
+      },
+      "obsidian": {
+        "raw": [
+          8840,
+          8976,
+          8916,
+          8904,
+          8908,
+          8996,
+          8992,
+          8980,
+          8836
+        ],
+        "median": 8916
+      }
+    },
+    "error_reporting": {
+      "reference": {
+        "raw": [
+          {
+            "wall_ms": 32.1044,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 33.0109,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 32.9153,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 33.8161,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 31.6722,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 38.2704,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 36.2989,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 36.9588,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 36.5959,
+            "peak_rss_kib": 17832
+          }
+        ],
+        "median_wall_ms": 33.8161,
+        "median_peak_rss_kib": 17832
+      },
+      "obsidian": {
+        "raw": [
+          {
+            "wall_ms": 46.5106,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 47.2717,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 45.442,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 43.8818,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 46.2414,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 44.5086,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 49.083,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 45.9408,
+            "peak_rss_kib": 17832
+          },
+          {
+            "wall_ms": 74.2517,
+            "peak_rss_kib": 17832
+          }
+        ],
+        "median_wall_ms": 46.2414,
+        "median_peak_rss_kib": 17832
+      }
+    }
+  }
+}
